@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecnoEducación - La Informática en el Aula</title>
+    <style>
+        /* --- ESTILOS DE FONDOS Y DISEÑO PROFESIONAL --- */
+        :root {
+            /* Paleta de colores profesionales */
+            --primary-color: #3b82f6; /* Azul brillante */
+            --secondary-color: #1e3a8a; /* Azul marino profundo */
+            --accent-color: #10b981; /* Verde esmeralda */
+            --text-color: #f8fafc; /* Blanco suave para textos sobre fondo oscuro */
+            --form-bg-color: rgba(15, 23, 42, 0.9); /* Fondo formulario semitransparente */
+            --card-bg-color: rgba(30, 41, 59, 0.9); /* Fondo tarjeta semitransparente */
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #ffffff;
+            line-height: 1.7;
+            
+            /* FONDO LLAMATIVO CON IMAGEN Y SUPERPOSICIÓN */
+            /* Reemplaza la URL a continuación con la imagen de fondo que prefieras */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), 
+                              url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        header {
+            background-color: transparent;
+            padding: 4rem 1rem;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            margin: 1rem 0 0 0;
+            font-size: 1.3rem;
+            color: #d1d5db;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* --- CONTENIDO EDUCATIVO MEJORADO --- */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .card {
+            background: var(--card-bg-color);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.4);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
+        /* Indicador visual en la tarjeta */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: var(--primary-color);
+        }
+
+        .card h3 {
+            color: #ffffff;
+            margin-top: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #d1d5db;
+            font-size: 1.05rem;
+        }
+
+        /* --- FORMULARIO PROFESIONAL CON VALIDACIONES --- */
+        .form-section {
+            background: var(--form-bg-color);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+            max-width: 700px;
+            margin: 0 auto;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .form-section h2 {
+            margin-top: 0;
+            color: #ffffff;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+
+        input[type="text"], input[type="email"], select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1.1rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            transition: all 0.2s;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+        }
+
+        select {
+            appearance: none;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        select option {
+            background-color: #111827;
+            color: #ffffff;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-submit:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Mensajes de Error y Éxito */
+        .error-msg {
+            color: #f87171;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+            display: none;
+            font-weight: 500;
+        }
+
+        .success-banner {
+            background-color: rgba(209, 250, 229, 0.1);
+            color: #a7f3d0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            display: none;
+            text-align: center;
+            font-weight: 700;
+            border: 2px solid var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            margin-top: 6rem;
+            background-color: rgba(17, 24, 39, 0.8);
+            color: #94a3b8;
+            font-size: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+    <!-- Incluir la fuente Poppins para un diseño más moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>TecnoEducación</h1>
+        <p>Potenciando la innovación tecnológica y los modelos pedagógicos en el aula del siglo XXI</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Bloque de Contenido Educativo -->
+        <section class="grid-cards">
+            <div class="card">
+                <h3>1. Gamificación y Motivación</h3>
+                <p>Implementación de mecánicas y dinámicas de juego en entornos de aprendizaje para aumentar el compromiso, la participación y el esfuerzo de los estudiantes.</p>
+            </div>
+            <div class="card">
+                <h3>2. Pensamiento Computacional</h3>
+                <p>Desarrollo de habilidades de resolución de problemas utilizando conceptos fundamentales de la informática, aplicables a cualquier disciplina académica.</p>
+            </div>
+            <div class="card">
+                <h3>3. Inteligencia Artificial</h3>
+                <p>Uso de herramientas de IA para personalizar el aprendizaje, proporcionar feedback instantáneo y automatizar tareas administrativas para los docentes.</p>
+            </div>
+        </section>
+
+        <!-- Sección de Registro / Validación (Simulación Formulario Educativo) -->
+        <section class="form-section">
+            <h2>Feedback de Docentes e Investigadores</h2>
+            <div id="successBanner" class="success-banner">¡Datos validados correctamente para el entorno educativo!</div>
+            
+            <form id="eduForm" onsubmit="return validarFormulario(event)">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" placeholder="Ej. Dra. Carmen Rodríguez">
+                    <div id="errorNombre" class="error-msg">El nombre debe tener al menos 4 caracteres y no contener números.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="correo">Correo Electrónico (Institucional o Personal):</label>
+                    <input type="email" id="correo" placeholder="ejemplo@universidad.edu.ec">
+                    <div id="errorCorreo" class="error-msg">Por favor, ingresa un correo electrónico válido.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="herramienta">Herramienta o Área de Interés:</label>
+                    <select id="herramienta">
+                        <option value="">-- Seleccione una opción --</option>
+                        <option value="plataformas">Plataformas de Gestión (LMS)</option>
+                        <option value="robotica">Robótica Educativa</option>
+                        <option value="simuladores">Simuladores Virtuales</option>
+                        <option value="ia">Inteligencia Artificial</option>
+                        <option value="gamificacion">Gamificación</option>
+                    </select>
+                    <div id="errorHerramienta" class="error-msg">Debes seleccionar un área de interés de la lista.</div>
+                </div>
+
+                <button type="submit" class="btn-submit">Enviar Feedback</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - Proyecto de Innovación Educativa | Unidad 4: Tema 3 | Universidad XYZ</p>
+    </footer>
+
+    <!-- --- LÓGICA DE VALIDACIÓN (REEMPLAZO DE LA VALIDACIÓN PHP PARA HOSTING ESTÁTICO) --- -->
+    <script>
+        function validarFormulario(event) {
+            event.preventDefault(); // Evita que la página se recargue
+            
+            let formularioValido = true;
+
+            // Elementos del DOM
+            const nombre = document.getElementById('nombre').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const herramienta = document.getElementById('herramienta').value;
+
+            const errorNombre = document.getElementById('errorNombre');
+            const errorCorreo = document.getElementById('errorCorreo');
+            const errorHerramienta = document.getElementById('errorHerramienta');
+            const successBanner = document.getElementById('successBanner');
+
+            // Limpiar estados previos
+            errorNombre.style.display = 'none';
+            errorCorreo.style.display = 'none';
+            errorHerramienta.style.display = 'none';
+            successBanner.style.display = 'none';
+
+            // 1. Validación de Nombre (Texto y longitud)
+            const regexNombre = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]{4,}$/;
+            if (!regexNombre.test(nombre)) {
+                errorNombre.style.display = 'block';
+                formularioValido = false;
+            }
+
+            // 2. Validación de Correo electrónico
+            const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!regexCorreo.test(correo)) {
+                errorCorreo.style.display = 'block';
+                formularioValido = false;
+            }
+
+            // 3. Validación de Selección de menú desplegable
+            if (herramienta === "") {
+                errorHerramienta.style.display = 'block';
+                formularioValido = false;
+            }
+
+            // Si todo es válido, muestra el éxito y reinicia el formulario
+            if (formularioValido) {
+                successBanner.style.display = 'block';
+                document.getElementById('eduForm').reset();
+                // Opcional: Desplazarse hacia el banner de éxito
+                successBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            return formularioValido;
+        }
+    </script>
+</body>
+</html>
